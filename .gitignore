@@ -1,0 +1,12 @@
+.venv/
+
+tmp_files/
+*egg-info/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+
+data_raw/
+outputs/
+# anomaly_detector/data/
