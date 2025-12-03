@@ -1,0 +1,22 @@
+# PyTorch with CUDA support
+# 
+# CUDA 12.8 (RTX 3050 standard laptop):
+--index-url https://download.pytorch.org/whl/cu124
+torch>=2.0.0
+
+# Core dependencies
+numpy>=1.24.0
+pandas>=2.0.0
+tqdm>=4.65.0
+
+# ============================================================================
+# FOR DIFFERENT CUDA VERSIONS - Change the link above:
+# ============================================================================
+# CUDA 11.8: --index-url https://download.pytorch.org/whl/cu118
+# CUDA 12.1: --index-url https://download.pytorch.org/whl/cu121
+# CUDA 12.4: --index-url https://download.pytorch.org/whl/cu124
+#
+# How to check your CUDA version:
+#   Run: nvidia-smi
+#   Look for "CUDA Version: X.X" in the output
+# ============================================================================

@@ -17,25 +17,17 @@ When chip designers modify designs, they run simulations to verify that existing
 
 ## Installation
 
-### On Mac (Development)
+### On Ubuntu with CUDA
 ```bash
-cd anomaly_detector
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
 ```
 
-### On Ubuntu with CUDA (Production)
-```bash
-cd anomaly_detector
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements-cuda.txt
-pip install -e .
-
 # Verify GPU is working
-python verify_cuda.py
+python scripts/verify_cuda.py
+
 ```
 
 ## Data Format
@@ -157,12 +149,14 @@ anomaly_detector/
 │       └── embedding_bank.py        # GPU-accelerated storage
 ├── inference/validator.py           # Validation engine
 ├── reporting/bug_reporter.py        # Report generation
+├── inference/validator.py
+├── scripts/verify_cuda.py           # CUDA verification
 └── config.py                        # Configuration
 
-validate.py                          # Main entry point
-verify_cuda.py                       # CUDA verification
-requirements.txt                     # Mac dependencies
-requirements-cuda.txt                # Ubuntu/GPU dependencies
+validate.py                      # Main entry point
+requirements.txt                 # dev dependencies
+requirements-cuda.txt            # Ubuntu/GPU dependencies
+
 ```
 
 ## Configuration
@@ -205,5 +199,5 @@ class SystemConfig:
 
 - Python 3.8+
 - PyTorch 2.0+
-- NVIDIA GPU with CUDA 11.8+ (for production)
-- Ubuntu OS (production) or macOS (development)
+- NVIDIA GPU with CUDA 12.8
+- Ubuntu OS
