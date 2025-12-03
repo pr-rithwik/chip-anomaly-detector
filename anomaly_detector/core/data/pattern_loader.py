@@ -61,25 +61,11 @@ class PatternLoader:
         with open(filepath, 'r') as f:
             lines = [line.strip() for line in f if line.strip()]
         
-        states = [self._parse_line(line) for line in lines]
+        states = [[s.strip() for s in line.split(',')] for line in lines]
         
         # Auto-detect signal characteristics from first state
         signals_per_state = len(states[0])
         chars_per_signal = len(states[0][0])
-        
-        # Validate all signals have consistent length
-        for state_idx, state in enumerate(states):
-            if len(state) != signals_per_state:
-                raise ValueError(
-                    f"Inconsistent signal count in '{pattern_name}' at timestep {state_idx}: "
-                    f"expected {signals_per_state} signals, got {len(state)}"
-                )
-            for sig_idx, signal in enumerate(state):
-                if len(signal) != chars_per_signal:
-                    raise ValueError(
-                        f"Inconsistent signal length in '{pattern_name}' at timestep {state_idx}, signal {sig_idx}: "
-                        f"expected {chars_per_signal} chars, got {len(signal)} ('{signal}')"
-                    )
         
         # Set or validate dimensions
         if self.num_signals is None:
@@ -123,15 +109,3 @@ class PatternLoader:
             raise RuntimeError("Load patterns first to detect signal dimensions")
         return self.num_signals * self.chars_per_signal * 2
     
-    def _parse_line(self, line: str) -> List[str]:
-        """
-        Parse line into signal strings
-        
-        Examples:
-        - "0000" → ["0000"]
-        - "0000,1001,1000" → ["0000", "1001", "1000"]
-        """
-        if ',' in line:
-            return [s.strip() for s in line.split(',')]
-        else:
-            return [line.strip()]

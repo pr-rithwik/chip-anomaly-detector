@@ -1,4 +1,4 @@
-from anomaly_detector.reporting.bug_reporter import BugReport, generate_report
+from anomaly_detector.reporting.bug_reporter import BugReport
 
-__all__ = ['BugReport', 'generate_report']
+__all__ = ['BugReport']
 
